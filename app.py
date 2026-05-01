@@ -39,6 +39,325 @@ st.set_page_config(
 )
 
 
+def inject_app_styles() -> None:
+    st.markdown(
+        """
+        <style>
+          :root {
+            --brand-navy: #12355b;
+            --brand-blue: #1d4ed8;
+            --brand-sky: #56cfe1;
+            --brand-gold: #f59e0b;
+            --brand-sand: #fffaf0;
+            --brand-ink: #1f2937;
+            --brand-soft: #eef6ff;
+            --brand-border: #d8e6f5;
+          }
+
+          .stApp {
+            background:
+              radial-gradient(circle at top left, rgba(86, 207, 225, 0.18), transparent 30%),
+              radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 24%),
+              linear-gradient(180deg, #f8fbff 0%, #fffdf8 100%);
+          }
+
+          .stApp, .stMarkdown, .stDataFrame, .stTabs, .stSelectbox, .stTextInput, .stFileUploader {
+            color: var(--brand-ink);
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+          }
+
+          h1, h2, h3 {
+            color: var(--brand-navy);
+            font-family: Georgia, "Palatino Linotype", serif;
+            letter-spacing: 0.01em;
+          }
+
+          .block-container {
+            max-width: 1240px;
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+          }
+
+          .hero-banner {
+            padding: 1.35rem 1.5rem;
+            border-radius: 22px;
+            border: 1px solid rgba(18, 53, 91, 0.08);
+            background: linear-gradient(135deg, rgba(18, 53, 91, 0.98), rgba(29, 78, 216, 0.92));
+            box-shadow: 0 18px 50px rgba(18, 53, 91, 0.18);
+            color: #ffffff;
+            margin: 0.5rem 0 1.25rem 0;
+          }
+
+          .hero-kicker {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+          }
+
+          .hero-title {
+            font-family: Georgia, "Palatino Linotype", serif;
+            font-size: 2rem;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+          }
+
+          .hero-text {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 780px;
+          }
+
+          .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin: 1rem 0 0.8rem 0;
+          }
+
+          .section-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f59e0b, #ffd166);
+            color: #12355b;
+            font-size: 1rem;
+            box-shadow: 0 8px 18px rgba(245, 158, 11, 0.25);
+          }
+
+          .section-label {
+            color: var(--brand-navy);
+            font-family: Georgia, "Palatino Linotype", serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+          }
+
+          .source-panel {
+            text-align: center;
+            padding: 0.2rem 0 0.6rem 0;
+          }
+
+          .source-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(29, 78, 216, 0.08);
+            color: var(--brand-blue);
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+          }
+
+          .source-title {
+            font-family: Georgia, "Palatino Linotype", serif;
+            color: var(--brand-navy);
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+          }
+
+          .source-text {
+            color: #4b5563;
+            max-width: 620px;
+            margin: 0 auto 1rem auto;
+            line-height: 1.65;
+          }
+
+          .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.9rem;
+            margin: 0.6rem 0 1rem 0;
+          }
+
+          .metric-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--brand-border);
+            border-radius: 20px;
+            padding: 1rem 1rem 0.95rem 1rem;
+            box-shadow: 0 10px 26px rgba(18, 53, 91, 0.06);
+            min-height: 132px;
+          }
+
+          .metric-icon {
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.14), rgba(86, 207, 225, 0.28));
+            margin-bottom: 0.7rem;
+            font-size: 1.05rem;
+          }
+
+          .metric-label {
+            font-size: 0.9rem;
+            color: #5b6472;
+            margin-bottom: 0.22rem;
+          }
+
+          .metric-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--brand-navy);
+            line-height: 1.1;
+          }
+
+          .info-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--brand-border);
+            border-radius: 18px;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 10px 24px rgba(18, 53, 91, 0.05);
+          }
+
+          .stTabs [data-baseweb="tab-list"] {
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding-bottom: 0.4rem;
+          }
+
+          .stTabs [data-baseweb="tab"] {
+            border-radius: 999px;
+            border: 1px solid rgba(18, 53, 91, 0.10);
+            background: rgba(255, 255, 255, 0.78);
+            padding: 0.5rem 1rem;
+            color: var(--brand-navy);
+            font-weight: 700;
+          }
+
+          .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.12), rgba(245, 158, 11, 0.16));
+            border-color: rgba(29, 78, 216, 0.22);
+          }
+
+          .stDataFrame, div[data-testid="stFileUploader"], div[data-testid="stTextInput"], div[data-testid="stSelectbox"], div[data-testid="stMultiSelect"] {
+            background: rgba(255, 255, 255, 0.82);
+            border-radius: 16px;
+          }
+
+          div[data-testid="stFileUploader"], div[data-testid="stTextInput"] {
+            padding: 0.2rem 0.3rem 0.5rem 0.3rem;
+          }
+
+          @media (max-width: 900px) {
+            [data-testid="column"] {
+              width: 100% !important;
+              flex: 1 1 100% !important;
+              min-width: 100% !important;
+            }
+
+            .hero-title {
+              font-size: 1.6rem;
+            }
+
+            .source-title {
+              font-size: 1.3rem;
+            }
+          }
+
+          @media (max-width: 640px) {
+            .block-container {
+              padding-top: 1.25rem;
+              padding-left: 0.9rem;
+              padding-right: 0.9rem;
+            }
+
+            .hero-banner {
+              padding: 1.1rem 1rem;
+              border-radius: 18px;
+            }
+
+            .hero-title {
+              font-size: 1.38rem;
+            }
+
+            .hero-text {
+              font-size: 0.95rem;
+            }
+
+            .metric-grid {
+              grid-template-columns: 1fr;
+            }
+
+            .metric-card {
+              min-height: auto;
+            }
+
+            .stTabs [data-baseweb="tab"] {
+              width: 100%;
+              justify-content: center;
+            }
+
+            .rtl-sheet {
+              padding: 18px 14px 24px 14px !important;
+            }
+
+            .rtl-print-table {
+              font-size: 11px !important;
+            }
+          }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_hero_banner() -> None:
+    st.markdown(
+        """
+        <div class="hero-banner">
+          <div class="hero-kicker">📚 Dashboard Evaluasi Guru</div>
+          <div class="hero-title">Analisis refleksi, saran siswa, dan RTL dalam satu tampilan yang rapi</div>
+          <div class="hero-text">
+            Aplikasi ini dirancang agar nyaman dibuka dari laptop, tablet, maupun ponsel, sekaligus membantu
+            guru membaca data lebih cepat lewat ringkasan visual, warna yang jelas, dan tab kerja yang terpisah.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_section_title(icon: str, label: str) -> None:
+    st.markdown(
+        f"""
+        <div class="section-title">
+          <div class="section-icon">{icon}</div>
+          <div class="section-label">{escape(label)}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_metric_cards(cards: list[dict[str, str]]) -> None:
+    html_cards = []
+    for card in cards:
+        html_cards.append(
+            (
+                '<div class="metric-card">'
+                f'<div class="metric-icon">{card["icon"]}</div>'
+                f'<div class="metric-label">{escape(card["label"])}</div>'
+                f'<div class="metric-value">{escape(card["value"])}</div>'
+                "</div>"
+            )
+        )
+
+    st.markdown(f"<div class='metric-grid'>{''.join(html_cards)}</div>", unsafe_allow_html=True)
+
+
 def _load_source(uploaded_file, source_path: str):
     if uploaded_file is not None:
         return BytesIO(uploaded_file.getvalue()), uploaded_file.name
@@ -226,13 +545,16 @@ def render_reflection_tab(df: pd.DataFrame, source_name: str, teacher_name: str,
     st.subheader(f"Profil Refleksi: {teacher_name}")
     st.write(f"Sumber data: `{source_name}` | Sheet: `{SHEET_NAME}`")
 
-    metric_1, metric_2, metric_3, metric_4 = st.columns(4)
-    metric_1.metric("Skor refleksi total", f"{overview['overall_score']:.2f}")
-    metric_2.metric("Jumlah kekuatan", str(overview["strength_count"]))
-    metric_3.metric("Jumlah prioritas", str(overview["priority_count"]))
-    metric_4.metric("Jumlah indikator", str(overview["indicator_count"]))
+    render_metric_cards(
+        [
+            {"icon": "📈", "label": "Skor refleksi total", "value": f"{overview['overall_score']:.2f}"},
+            {"icon": "🌟", "label": "Jumlah kekuatan", "value": str(overview["strength_count"])},
+            {"icon": "🛠️", "label": "Jumlah prioritas", "value": str(overview["priority_count"])},
+            {"icon": "🧩", "label": "Jumlah indikator", "value": str(overview["indicator_count"])},
+        ]
+    )
 
-    st.markdown("## Overview")
+    render_section_title("🧭", "Overview")
     left_col, right_col = st.columns([1.2, 1])
     with left_col:
         st.info(
@@ -251,7 +573,7 @@ def render_reflection_tab(df: pd.DataFrame, source_name: str, teacher_name: str,
         )
         st.dataframe(status_summary, use_container_width=True, hide_index=True)
 
-    st.markdown("## Analisis Indikator")
+    render_section_title("📊", "Analisis Indikator")
     all_dimensions = sorted(df["dimension"].unique().tolist())
     all_statuses = ["Kekuatan", "Cukup", "Prioritas"]
 
@@ -280,14 +602,14 @@ def render_reflection_tab(df: pd.DataFrame, source_name: str, teacher_name: str,
     else:
         st.altair_chart(_build_indicator_chart(filtered_df), use_container_width=True)
 
-    st.markdown("## Analisis Dimensi")
+    render_section_title("🧠", "Analisis Dimensi")
     dim_left, dim_right = st.columns([1.2, 1])
     with dim_left:
         st.altair_chart(_build_dimension_chart(dimension_summary), use_container_width=True)
     with dim_right:
         st.dataframe(dimension_summary, use_container_width=True, hide_index=True)
 
-    st.markdown("## Prioritas Tindak Lanjut")
+    render_section_title("🎯", "Prioritas Tindak Lanjut")
     st.dataframe(
         priority_df[
             ["no", "dimension", "indikator", "skor_adjusted_persen", "status", "rekomendasi"]
@@ -311,7 +633,7 @@ def render_reflection_tab(df: pd.DataFrame, source_name: str, teacher_name: str,
         "yang sudah masuk kategori kekuatan."
     )
 
-    st.markdown("## Data Table")
+    render_section_title("🗃️", "Data Table")
     table_df = format_table_for_download(
         filtered_df[
             [
@@ -367,13 +689,16 @@ def render_suggestion_tab(df: pd.DataFrame, source_name: str, teacher_name: str)
     st.subheader(f"Analisis Saran Siswa: {teacher_name}")
     st.write(f"Sumber data: `{source_name}` | Sheet: `{SUGGESTION_SHEET_NAME}`")
 
-    metric_1, metric_2, metric_3, metric_4 = st.columns(4)
-    metric_1.metric("Total respons", str(overview["total_respon"]))
-    metric_2.metric("Saran informatif", str(overview["saran_informatif"]))
-    metric_3.metric("Apresiasi informatif", str(overview["apresiasi_informatif"]))
-    metric_4.metric("Rata-rata kata saran", str(overview["rata_kata_saran"]))
+    render_metric_cards(
+        [
+            {"icon": "💬", "label": "Total respons", "value": str(overview["total_respon"])},
+            {"icon": "📝", "label": "Saran informatif", "value": str(overview["saran_informatif"])},
+            {"icon": "👏", "label": "Apresiasi informatif", "value": str(overview["apresiasi_informatif"])},
+            {"icon": "🔤", "label": "Rata-rata kata saran", "value": str(overview["rata_kata_saran"])},
+        ]
+    )
 
-    st.markdown("## Cara Membaca Sheet Saran")
+    render_section_title("🔎", "Cara Membaca Sheet Saran")
     st.info(
         "Pisahkan dua pertanyaan ini: kolom `saran_pembelajaran` dibaca sebagai kebutuhan perbaikan, "
         "sedangkan kolom `saran_guru` dibaca sebagai hal yang paling disukai siswa dari gaya mengajar."
@@ -401,7 +726,7 @@ def render_suggestion_tab(df: pd.DataFrame, source_name: str, teacher_name: str)
             )
         )
 
-    st.markdown("## Ringkasan Tema")
+    render_section_title("🧵", "Ringkasan Tema")
     theme_left, theme_right = st.columns(2)
     with theme_left:
         st.altair_chart(
@@ -414,13 +739,13 @@ def render_suggestion_tab(df: pd.DataFrame, source_name: str, teacher_name: str)
             use_container_width=True,
         )
 
-    st.markdown("## Rekomendasi Bacaan dan Tindak Lanjut")
+    render_section_title("💡", "Rekomendasi Bacaan dan Tindak Lanjut")
     for recommendation in action_points:
         st.write(f"- {recommendation}")
 
     sample_col_1, sample_col_2 = st.columns(2)
     with sample_col_1:
-        st.markdown("## Contoh Saran Representatif")
+        render_section_title("🗣️", "Contoh Saran Representatif")
         st.dataframe(
             sample_suggestions.rename(
                 columns={"tema": "Tema", "no": "No", "contoh_komentar": "Contoh komentar"}
@@ -429,7 +754,7 @@ def render_suggestion_tab(df: pd.DataFrame, source_name: str, teacher_name: str)
             hide_index=True,
         )
     with sample_col_2:
-        st.markdown("## Contoh Apresiasi Representatif")
+        render_section_title("❤️", "Contoh Apresiasi Representatif")
         st.dataframe(
             sample_appreciations.rename(
                 columns={"tema": "Tema", "no": "No", "contoh_komentar": "Contoh komentar"}
@@ -438,7 +763,7 @@ def render_suggestion_tab(df: pd.DataFrame, source_name: str, teacher_name: str)
             hide_index=True,
         )
 
-    st.markdown("## Data Table")
+    render_section_title("🗃️", "Data Table")
     saran_view = df[
         [
             "no",
@@ -503,7 +828,7 @@ def render_rtl_tab(
     else:
         city_name, document_date = "Bogor", city_override.strip()
 
-    st.markdown("## Layout Siap Cetak")
+    render_section_title("🖨️", "Layout Siap Cetak")
     printable_html = _build_printable_rtl_html(
         rtl_df=rtl_df,
         school_name=school_override,
@@ -514,10 +839,10 @@ def render_rtl_tab(
     )
     st.markdown(printable_html, unsafe_allow_html=True)
 
-    st.markdown("## Tabel RTL")
+    render_section_title("🗂️", "Tabel RTL")
     st.dataframe(rtl_df[RTL_COLUMNS], use_container_width=True, hide_index=True)
 
-    st.markdown("## Catatan Penggunaan")
+    render_section_title("📌", "Catatan Penggunaan")
     st.markdown(
         "\n".join(
             [
@@ -537,15 +862,29 @@ def render_rtl_tab(
 
 
 def main() -> None:
+    inject_app_styles()
     st.title("Dashboard Analisis Refleksi KBM Guru")
     st.caption(
         "Dashboard ini membaca sheet `Refleksi` dan `Saran`, lalu menampilkan insight kuantitatif "
         "dan kualitatif secara terpisah agar tindak lanjut guru lebih terarah."
     )
+    render_hero_banner()
 
     left_spacer, source_col, right_spacer = st.columns([1, 1.8, 1])
     with source_col:
-        st.markdown("## Sumber Data")
+        st.markdown(
+            """
+            <div class="source-panel">
+              <div class="source-chip">📥 Input Workbook</div>
+              <div class="source-title">Sumber Data</div>
+              <div class="source-text">
+                Unggah file Excel atau gunakan path lokal. Panel ini dipusatkan agar tetap nyaman dijangkau
+                pada layar ponsel, tablet, maupun desktop.
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         uploaded_file = st.file_uploader("Unggah file Excel", type=["xlsx"])
         source_path = st.text_input("Atau gunakan path file", value=str(DEFAULT_EXCEL_PATH))
 
@@ -567,7 +906,7 @@ def main() -> None:
         st.stop()
 
     reflection_tab, suggestion_tab, rtl_tab = st.tabs(
-        ["Analisis Refleksi", "Analisis Saran", "Rencana Tindak Lanjut"]
+        ["📊 Analisis Refleksi", "💬 Analisis Saran", "🗂️ Rencana Tindak Lanjut"]
     )
     with reflection_tab:
         render_reflection_tab(reflection_df, source_name, teacher_name, priority_count=5)
